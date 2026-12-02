@@ -89,7 +89,7 @@ const QuestionForm = ({ setNewPostPopup, newPostPopup }) => {
         tags: parsedTags,
       }, navigate);
 
-      toast.success(response.message || "Question submitted");
+      toast.success(response.message || "Question published");
       close();
     } catch (error) {
       toast.error(error.message || "Unable to submit question");
@@ -216,7 +216,7 @@ const QuestionForm = ({ setNewPostPopup, newPostPopup }) => {
               )}
 
               <footer className="question-composer-actions">
-                <p>Your question will be submitted for review before it appears publicly.</p>
+                <p>Your question is published as soon as you post it.</p>
                 <div>
                   <button type="button" className="glass-button" onClick={close} disabled={submitting}>
                     Cancel

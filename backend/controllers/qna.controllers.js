@@ -9,6 +9,7 @@ import logger from "../utils/logger.js";
 import { RESPONSE_MESSAGES } from "../constants/responseMessages.js";
 import { createPost, updatePost, archivePost } from "../services/post.service.js";
 import { recordUniquePostView } from "../services/post-view.service.js";
+import { canViewQuestion } from "../utils/question-visibility.js";
 
 const toLegacyStatus = (status) => {
   if (status === "published") return "approved";
@@ -59,7 +60,8 @@ const postQuestion = asyncHandler(async (req, res) => {
         content: questionTitle,
         contentText: questionTitle,
         tags,
-        status: "draft",
+        // Publish on submit; admins can still hide a question from the moderation queue.
+        status: "published",
       },
     });
     return res.status(201).json(new ApiResponse(201, toLegacyQuestion(post), RESPONSE_MESSAGES.QUESTION_POSTED));
@@ -184,7 +186,7 @@ const fetchQuestionById = asyncHandler(async (req, res) => {
     ensureQuestionId(questionId);
     const post = await Post.findOne({ _id: questionId, type: "question", status: { $ne: "deleted" } })
       .populate("author", "email username displayName avatar reputation");
-    if (!post) throw new ApiError(404, RESPONSE_MESSAGES.QUESTION_NOT_FOUND);
+    if (!post || !canViewQuestion(post, req.user)) throw new ApiError(404, RESPONSE_MESSAGES.QUESTION_NOT_FOUND);
     return res.status(200).json(new ApiResponse(200, toLegacyQuestion(post), RESPONSE_MESSAGES.QUESTION_FETCHED));
   } catch (error) {
     logger.error("Failed to fetch question", { error: error.message, questionId: req.params?.questionId });
