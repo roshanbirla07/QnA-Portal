@@ -99,13 +99,13 @@ test("GitHub start failure retains the form and cancel linking clears the backen
   expect(apiConnector).toHaveBeenLastCalledWith("POST", "/github-cancel", {});
 });
 
-test("?mode=signup on the single page creates an account", async () => {
+test("?mode=signup creates an account and opens the welcome flow", async () => {
   apiConnector.mockResolvedValue({ data: { success: true, data: { token: "new-session" } } });
-  render(<MemoryRouter initialEntries={["/auth?mode=signup"]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Routes><Route path="/auth" element={<AuthPage />} /><Route path="/" element={<h1>Home</h1>} /></Routes></MemoryRouter>);
+  render(<MemoryRouter initialEntries={["/auth?mode=signup"]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Routes><Route path="/auth" element={<AuthPage />} /><Route path="/welcome" element={<h1>Welcome</h1>} /></Routes></MemoryRouter>);
   expect(screen.getByRole("heading", { name: "Create your account" })).toBeInTheDocument();
   fireEvent.change(screen.getByLabelText("Email"), { target: { value: "new@example.com" } });
   fireEvent.change(screen.getByLabelText("Password", { exact: true }), { target: { value: "password" } });
   fireEvent.click(screen.getByRole("button", { name: "Create account" }));
-  await screen.findByRole("heading", { name: "Home" });
+  await screen.findByRole("heading", { name: "Welcome" });
   expect(apiConnector).toHaveBeenCalledWith("POST", "/signup-api", { email: "new@example.com", password: "password" });
 });

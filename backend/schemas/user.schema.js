@@ -20,6 +20,11 @@ const userSchema = new mongoose.Schema({
   reputation: { type: Number, default: 0 },
   followersCount: { type: Number, default: 0 },
   followingCount: { type: Number, default: 0 },
+  onboarding: {
+    intents: { type: [{ type: String, enum: ["learn", "help", "jobs"] }], default: [] },
+    completedAt: { type: Date, default: null },
+    skippedAt: { type: Date, default: null },
+  },
 }, { timestamps: true });
 
 userSchema.pre("save", async function (next) {

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { apiConnector } from "../../../services/apiConnector";
 import { JOBS_ROUTER, TOPICS_ROUTER, RANKINGS_ROUTER } from "../../../services/apis";
+import { ONBOARDING_URL } from "../onboarding/Welcome";
 import config from "../../../config/variables";
 import { useAuth } from "../../../contexts/AuthContext";
 import "./Home.css";
@@ -22,7 +23,14 @@ const Home = () => {
   const [data, setData] = useState({ items: [], nextCursor: null });
   const [side, setSide] = useState({ topics: [], people: [], jobs: [], discussions: [] });
   const [loading, setLoading] = useState(true), [error, setError] = useState(""), [cursor, setCursor] = useState("");
+  const [welcomePending, setWelcomePending] = useState(false);
   useEffect(() => { feedSource.current = "auto"; }, [token]);
+  useEffect(() => {
+    let active = true;
+    setWelcomePending(false);
+    if (token) apiConnector("GET", ONBOARDING_URL).then((response) => { if (active) setWelcomePending(response.data.data.status === "pending"); }).catch(() => {});
+    return () => { active = false; };
+  }, [token]);
   useEffect(() => {
     let active = true;
     setLoading(true); setError("");
@@ -59,7 +67,8 @@ const Home = () => {
     </form>
     <div className="feed-columns"><section className="feed-main" aria-label="Community feed" aria-busy={loading}>
       <nav className="feed-tabs" aria-label="Feed filters">{tabs.map((name) => <button type="button" key={name} aria-pressed={tab === name} onClick={() => { setCursor(""); feedSource.current = "auto"; setParams({ tab: name }); }}>{name}</button>)}</nav>
-      {tab === "For You" && <p className="feed-note">{token ? "From people you follow, with fresh discoveries from the community." : "Discover what the community is sharing. Sign in for a personal feed."}</p>}
+      {welcomePending && <aside className="feed-welcome" aria-label="Finish setting up"><div><strong>Make this feed yours</strong><p>Pick a few topics and link a coding profile. It takes under a minute.</p></div><Link className="btn-primary" to="/welcome">Set up my feed</Link></aside>}
+      {tab === "For You" && <p className="feed-note">{token ? "From people and topics you follow, with fresh discoveries from the community." : "Discover what the community is sharing. Sign in for a personal feed."}</p>}
       {error && <PageState state="error" title="The feed couldn't load"><p>Check your connection and try again.</p><button type="button" className="glass-button mt-4" onClick={() => setReload((value) => value + 1)}>Try again</button></PageState>}
       {loading && !cursor && <PageState state="loading" title="Loading the feed" />}
       {!loading && !error && !data.items.length && <PageState state="empty" title="Start the next conversation"><p>There are no posts in this view yet.</p><Link className="glass-button mt-4" to="/submitquestion">Ask a question</Link></PageState>}

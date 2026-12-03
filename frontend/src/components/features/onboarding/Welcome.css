@@ -1,0 +1,24 @@
+.welcome-page { display: flex; justify-content: center; padding: 32px 16px 64px; }
+.welcome-card { width: 100%; max-width: 560px; display: grid; gap: 18px; }
+.welcome-top { display: flex; justify-content: space-between; align-items: center; color: var(--text-secondary); font-size: 0.875rem; }
+.welcome-skip { background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; min-height: 44px; }
+.welcome-progress { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.welcome-progress li { height: 4px; border-radius: 4px; background: var(--line); }
+.welcome-progress li.is-done { background: var(--action); }
+.welcome-card h1 { margin: 0; font-size: 1.75rem; line-height: 1.2; }
+.welcome-lead { margin: 0; color: var(--text-secondary); line-height: 1.6; }
+.welcome-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.welcome-chips button { min-height: 44px; padding: 0 14px; border-radius: var(--radius-control); border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+.welcome-chips button[aria-pressed="true"] { border-color: var(--action); font-weight: 600; }
+.welcome-chips button[aria-pressed="true"]::before { content: "✓ "; }
+.welcome-intents { border: 1px solid var(--line); border-radius: var(--radius-panel); padding: 14px; margin: 0; }
+.welcome-intents legend { padding: 0 6px; font-weight: 600; }
+.welcome-next, .welcome-actions .btn-primary { min-height: 48px; }
+.welcome-actions { display: flex; justify-content: space-between; gap: 12px; }
+.welcome-platforms { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.welcome-platforms li { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-panel); }
+.welcome-platforms li div, .welcome-platforms li > strong + span { display: grid; gap: 2px; }
+.welcome-platforms span { color: var(--text-secondary); font-size: 0.875rem; }
+.welcome-platforms li.is-linked { border-color: var(--success); }
+.welcome-link { display: flex; gap: 8px; }
+.welcome-link input { min-height: 44px; min-width: 0; width: 160px; padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--line); background: transparent; color: inherit; }
