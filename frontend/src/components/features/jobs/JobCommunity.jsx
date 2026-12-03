@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { apiConnector } from "../../../services/apiConnector";
 import { JOBS_ROUTER } from "../../../services/apis";
 import { useAuth } from "../../../contexts/AuthContext";
@@ -18,6 +18,7 @@ const JobCommunity = ({ jobId }) => {
   const [reload, setReload] = useState(0);
   const [error, setError] = useState("");
   const { token } = useAuth();
+  const location = useLocation();
   const root = `${JOBS_ROUTER}/${jobId}`;
 
   useEffect(() => {
@@ -67,7 +68,7 @@ const JobCommunity = ({ jobId }) => {
       <textarea aria-label="Write a comment" required maxLength={2000} value={text} rows={3}
         onChange={(event) => setText(event.target.value)} className="input-field w-full" />
       <button type="submit" className="btn-primary">Post comment</button>
-    </form> : <p><Link to="/login" className="text-primary-blue underline">Sign in</Link> to join the discussion.</p>}
+    </form> : <p><Link to="/auth" state={{ from: location }} className="text-primary-blue underline">Sign in</Link> to join the discussion.</p>}
     {data.comments.length ? <div className="space-y-3">
       {data.comments.map((item) => <article key={item._id} className="bg-bg-secondary border border-white/10 rounded-xl p-4">
         <p className="text-sm text-text-secondary">{item.authorId?.displayName || item.authorId?.username || "Member"} · {new Date(item.createdAt).toLocaleDateString()}</p>

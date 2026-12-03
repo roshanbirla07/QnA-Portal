@@ -18,6 +18,6 @@ test("the home shell has one discovery navigation and directs a new visitor to s
   render(<AuthProvider><BrowserRouter><App /></BrowserRouter></AuthProvider>);
   expect(screen.getByRole("link", { name: "QnA Portal home" })).toHaveAttribute("href", "/");
   expect(screen.getAllByRole("navigation", { name: "Discover navigation" })).toHaveLength(1);
-  expect(screen.getByRole("link", { name: /Sign in/ })).toHaveAttribute("href", "/login");
+  expect(screen.getByRole("link", { name: /Sign in/ })).toHaveAttribute("href", "/auth");
   expect(await screen.findByRole("heading", { name: "Start the next conversation" })).toBeInTheDocument();
 });

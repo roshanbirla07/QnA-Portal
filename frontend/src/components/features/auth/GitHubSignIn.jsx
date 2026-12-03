@@ -16,7 +16,8 @@ const GitHubSignIn = ({ onStart, disabled }) => {
   }, [attempt]);
   return <section className="auth-provider" aria-label="GitHub sign-in">
     {state === "loading" && <p role="status">Loading GitHub sign-in…</p>}
-    {state === "ready" && <button type="button" className="glass-button auth-provider-button" disabled={disabled} onClick={onStart}><SiGithub aria-hidden="true" />Continue with GitHub</button>}
+    {state === "ready" && <><button type="button" className="btn-primary auth-provider-button" disabled={disabled} onClick={onStart}><SiGithub aria-hidden="true" />Continue with GitHub</button>
+      <p className="auth-provider-hint">Recommended. Fills your name, avatar and GitHub profile in one step.</p></>}
     {state === "unavailable" && <p>GitHub sign-in is unavailable. You can use email and password.</p>}
     {state === "error" && <><p role="alert">Could not load GitHub sign-in. Please try again.</p><button type="button" className="glass-button" disabled={disabled} onClick={() => setAttempt((value) => value + 1)}>Retry GitHub sign-in</button></>}
   </section>;

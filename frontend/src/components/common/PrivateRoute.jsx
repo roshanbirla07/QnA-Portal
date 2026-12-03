@@ -4,7 +4,7 @@ import { useAuth } from '../../contexts/AuthContext';
 const PrivateRoute = ({ children }) => {
   const { token } = useAuth();
   const location = useLocation();
-  return token ? children : <Navigate to="/login" state={{ from: location }} replace />;
+  return token ? children : <Navigate to="/auth" state={{ from: location }} replace />;
 };
 
 export default PrivateRoute;

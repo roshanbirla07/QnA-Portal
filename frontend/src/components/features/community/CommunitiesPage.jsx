@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 import { apiConnector } from "../../../services/apiConnector";
 import { COMMUNITIES_ROUTER } from "../../../services/apis";
@@ -8,6 +8,7 @@ import { useAuth } from "../../../contexts/AuthContext";
 const CommunitiesPage = () => {
   const { slug } = useParams();
   const { token } = useAuth();
+  const location = useLocation();
   const [data, setData] = useState(null);
   const [memberships, setMemberships] = useState([]);
   const [form, setForm] = useState({ name: "", description: "", topics: "" });
@@ -80,7 +81,7 @@ const CommunitiesPage = () => {
       <p className="text-text-muted mt-2">{data.membersCount} members</p>
       <div className="flex flex-wrap gap-3 mt-4">{data.topics.map((topic) => <Link key={topic} to={`/topics/${topic}`} className="text-primary-blue">#{topic}</Link>)}</div>
       {token ? <button onClick={toggleMembership} className="btn-primary mt-4">{joined ? "Leave community" : "Join community"}</button> :
-        <Link to="/login" className="text-primary-blue mt-4 inline-block">Sign in to join</Link>}
+        <Link to="/auth" state={{ from: location }} className="text-primary-blue mt-4 inline-block">Sign in to join</Link>}
     </header>
     <section><h2 className="text-2xl font-semibold mb-4">Questions and discussions</h2>
       {data.questions.length ? data.questions.map((post) => <article key={post._id} className="bg-bg-secondary border border-white/10 rounded-xl p-4 mb-3">

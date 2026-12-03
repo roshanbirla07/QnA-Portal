@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams, useNavigate } from "react-router-dom";
+import useSignInRedirect from "../../../hooks/useSignInRedirect";
 import { apiConnector } from "../../../services/apiConnector";
 import { TOPICS_ROUTER, JOBS_ROUTER } from "../../../services/apis";
 import { useAuth } from "../../../contexts/AuthContext";
 import "./TopicPage.css";
 const tabs = ["Overview", "Questions", "Articles", "Contributors", "Jobs"];
 const TopicPage = () => {
-  const { slug } = useParams(), { token } = useAuth(), navigate = useNavigate();
+  const { slug } = useParams(), { token } = useAuth(), navigate = useNavigate(), signIn = useSignInRedirect();
   const [params, setParams] = useSearchParams();
   const tab = tabs.includes(params.get("tab")) ? params.get("tab") : "Overview", sort = params.get("sort") || "top";
   const type = tab === "Questions" ? "question" : tab === "Articles" ? "article" : "";
@@ -23,7 +24,7 @@ const TopicPage = () => {
     return () => { active = false; };
   }, [slug, tab]);
   const follow = async () => {
-    if (!token) { navigate("/login"); return; }
+    if (!token) { signIn(); return; }
     setBusy(true);
     try { await apiConnector(data.isFollowing ? "DELETE" : "POST", TOPICS_ROUTER + "/" + slug + "/follow"); setReload((value) => value + 1); }
     catch (reason) { setError(reason.message); } finally { setBusy(false); }
