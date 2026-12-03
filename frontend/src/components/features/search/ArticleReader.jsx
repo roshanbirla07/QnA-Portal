@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import useSignInRedirect from "../../../hooks/useSignInRedirect";
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneLight } from "react-syntax-highlighter/dist/esm/styles/prism";
@@ -9,7 +10,7 @@ import { useAuth } from "../../../contexts/AuthContext";
 import toast from "react-hot-toast";
 import "./ArticleReader.css";
 const ArticleReader = ({ post }) => {
-  const { token } = useAuth(), navigate = useNavigate();
+  const { token } = useAuth(), navigate = useNavigate(), signIn = useSignInRedirect();
   const [saved, setSaved] = useState(false), [related, setRelated] = useState([]);
   const tag = post.tags?.[0] || "", id = post._id;
   const text = typeof post.content === "string" ? post.content : post.contentText;
@@ -22,7 +23,7 @@ const ArticleReader = ({ post }) => {
     return () => { active = false; };
   }, [id, tag, token]);
   const bookmark = async () => {
-    if (!token) { navigate("/login"); return; }
+    if (!token) { signIn(); return; }
     try { await apiConnector(saved ? "DELETE" : "POST", POSTS_ROUTER.replace(/\/posts$/, "/interactions/bookmarks/" + id)); setSaved(!saved); } catch (reason) { toast.error(reason.message); }
   };
   return <div className="article-reader">

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import "./App.css";
 import { Home, MyPending, MyPosts, QuestionForm, QuestionPage, TopicPage } from "./components/features/questions";
 import AuthPage from "./components/features/auth/AuthPage";
-import { SignUp, Login } from "./components/features/auth";
+import LegacyAuthRedirect from "./components/features/auth/LegacyAuthRedirect";
 import { Navbar } from "./components/layout";
 import AppShell from "./components/layout/AppShell";
 import ShareJob from "./components/features/jobs/ShareJob";
@@ -64,8 +64,9 @@ function App() {
         <Route path="/pendings" element={<PrivateRoute><MyPending /></PrivateRoute>} />
         <Route path="/myposts" element={<PrivateRoute><MyPosts /></PrivateRoute>} />
         <Route path="/auth/github/callback" element={<AuthPage githubCallback />} />
-        <Route path="/login" element={<OpenRoute><Login /></OpenRoute>} />
-        <Route path="/signup" element={<OpenRoute><SignUp /></OpenRoute>} />
+        <Route path="/auth" element={<OpenRoute><AuthPage /></OpenRoute>} />
+        <Route path="/login" element={<LegacyAuthRedirect />} />
+        <Route path="/signup" element={<LegacyAuthRedirect mode="signup" />} />
         <Route path="/question/:questionId?" element={<QuestionPage />} />
         <Route path="/submitquestion" element={<PrivateRoute><QuestionForm /></PrivateRoute>} />
       </Routes>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiMenu, FiArrowUpRight, FiSun, FiMoon, FiLogOut, FiMessageSquare } from "react-icons/fi";
 import { LOGOUT_USER } from "../../services/apis";
 import { useAuth } from "../../contexts/AuthContext";
@@ -11,6 +11,7 @@ const initialTheme = () => {
 };
 const Navbar = ({ onMenuToggle, mobileOpen }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { token, logoutUser: clearAuth } = useAuth();
   const [theme, setTheme] = useState(initialTheme);
   const [search, setSearch] = useState("");
@@ -24,7 +25,7 @@ const Navbar = ({ onMenuToggle, mobileOpen }) => {
     setLoggingOut(true);
     try { await fetch(LOGOUT_USER, { method: "POST", headers: getAuthHeaders(), credentials: "include" }); }
     catch { /* Clear local credentials even when the server is unavailable. */ }
-    finally { clearAuth(); setLoggingOut(false); navigate("/login"); }
+    finally { clearAuth(); setLoggingOut(false); navigate("/auth"); }
   };
   return <header className="portal-header">
     <a className="skip-link" href="#main-content">Skip to content</a>
@@ -39,7 +40,7 @@ const Navbar = ({ onMenuToggle, mobileOpen }) => {
           onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{theme === "light" ? <FiMoon aria-hidden="true" /> : <FiSun aria-hidden="true" />}</button>
         {token ? <><Link className="btn-primary header-ask" to="/submitquestion">Ask a question <FiArrowUpRight aria-hidden="true" /></Link>
           <button type="button" className="icon-button" aria-label="Log out" aria-busy={loggingOut} disabled={loggingOut} onClick={logout}><FiLogOut aria-hidden="true" /></button></> :
-          <Link className="btn-primary" to="/login">Sign in <FiArrowUpRight aria-hidden="true" /></Link>}
+          <Link className="btn-primary" to="/auth" state={{ from: location }}>Sign in <FiArrowUpRight aria-hidden="true" /></Link>}
       </div>
     </div>
   </header>;

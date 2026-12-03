@@ -7,6 +7,7 @@
 .auth-provider-button { width: 100%; min-height: 44px; display: flex; gap: 10px; align-items: center; justify-content: center; }
 .auth-provider-button svg { width: 20px; height: 20px; flex: none; }
 .auth-provider .glass-button { margin-top: 10px; }
+.auth-provider-hint { margin: 8px 0 0; text-align: center; }
 .auth-divider { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: 11px; margin: 22px 0; }
 .auth-divider::before, .auth-divider::after { content: ""; height: 1px; background: var(--line); flex: 1; }
 .auth-field { display: grid; gap: 8px; margin-bottom: 18px; }

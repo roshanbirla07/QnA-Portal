@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import useSignInRedirect from "../../../hooks/useSignInRedirect";
 import ReactMarkdown from "react-markdown";
 import { apiConnector } from "../../../services/apiConnector";
 import { POSTS_ROUTER, FETCH_COMMENTS, POST_COMMENT } from "../../../services/apis";
@@ -11,10 +12,11 @@ const root = POSTS_ROUTER.replace(/\/posts$/, "");
 const VoteRail = ({ id, type, score }) => {
   const { token } = useAuth();
   const navigate = useNavigate();
+  const signIn = useSignInRedirect();
   const [count, setCount] = useState(score || 0), [vote, setVote] = useState(0), [busy, setBusy] = useState(false);
   useEffect(() => { setCount(score || 0); setVote(0); }, [score, id]);
   const cast = async (value) => {
-    if (!token) { navigate("/login"); return; }
+    if (!token) { signIn(); return; }
     setBusy(true);
     try {
       const response = await apiConnector("POST", `${root}/interactions/votes`, { targetType: type, targetId: id, value: vote === value ? 0 : value });
@@ -25,7 +27,7 @@ const VoteRail = ({ id, type, score }) => {
 };
 const QuestionDetail = ({ post: initialPost }) => {
   const { token } = useAuth();
-  const viewer = decodeToken(token), navigate = useNavigate();
+  const viewer = decodeToken(token), navigate = useNavigate(), signIn = useSignInRedirect();
   const [post, setPost] = useState(initialPost);
   const [answers, setAnswers] = useState([]), [comments, setComments] = useState([]), [related, setRelated] = useState([]);
   const [sort, setSort] = useState("best"), [answer, setAnswer] = useState(""), [comment, setComment] = useState("");
@@ -64,7 +66,7 @@ const QuestionDetail = ({ post: initialPost }) => {
     return () => { active = false; };
   }, [token, id]);
   const act = async (action) => {
-    if (!token) { navigate("/login"); return; }
+    if (!token) { signIn(); return; }
     setBusy(true);
     try { await action(); } catch (reason) { toast.error(reason.message); } finally { setBusy(false); }
   };

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams, useLocation } from "react-router-dom";
 import { apiConnector } from "../../../services/apiConnector";
 import { REFERRALS_ROUTER } from "../../../services/apis";
 import { useAuth } from "../../../contexts/AuthContext";
@@ -8,6 +8,7 @@ import { useAuth } from "../../../contexts/AuthContext";
 const ReferralsPage = () => {
   const [params, setParams] = useSearchParams();
   const { token } = useAuth();
+  const location = useLocation();
   const [offers, setOffers] = useState([]);
   const [inbox, setInbox] = useState({ offers: [], received: [], sent: [] });
   const [company, setCompany] = useState(params.get("company") || "");
@@ -71,7 +72,7 @@ const ReferralsPage = () => {
         <p className="text-text-secondary">{offer.employeeId?.displayName || offer.employeeId?.username || "Member"} · {offer.employeeId?.headline || "Community member"}</p>
         <p className="mt-2 whitespace-pre-wrap">{offer.note}</p>
         {token ? <button className="text-primary-blue mt-3" onClick={() => setRequest({ offerId: offer._id, jobUrl: "", note: "" })}>Request referral</button> :
-          <Link className="text-primary-blue mt-3 inline-block" to="/login">Sign in to request</Link>}
+          <Link className="text-primary-blue mt-3 inline-block" to="/auth" state={{ from: location }}>Sign in to request</Link>}
       </article>)}</div> : <p className="text-text-secondary">No volunteers found.</p>}
     </section>
     {request.offerId && <form onSubmit={send} className="rounded-xl border border-white/10 bg-bg-secondary p-5 space-y-3">
