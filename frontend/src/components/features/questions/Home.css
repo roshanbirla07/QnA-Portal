@@ -46,3 +46,6 @@
 @keyframes feed-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 1199px) { .feed-columns { grid-template-columns: minmax(0, 1fr); } .feed-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .feed-page { padding: 24px 0; } .feed-heading { align-items: flex-start; flex-direction: column; gap: 16px; } .feed-heading h1 { letter-spacing: -.7px; } .feed-search { margin-bottom: 22px; } .feed-card { padding: 18px; } .feed-card footer { flex-wrap: wrap; } .feed-sidebar { grid-template-columns: 1fr; } .feed-tabs button { padding: 8px; } }
+
+.feed-welcome { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 12px 0; padding: 14px 16px; border: 1px solid var(--action); border-radius: var(--radius-panel); }
+.feed-welcome p { margin: 4px 0 0; color: var(--text-secondary); }

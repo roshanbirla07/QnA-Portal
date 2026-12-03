@@ -3,6 +3,7 @@ import "./App.css";
 import { Home, MyPending, MyPosts, QuestionForm, QuestionPage, TopicPage } from "./components/features/questions";
 import AuthPage from "./components/features/auth/AuthPage";
 import LegacyAuthRedirect from "./components/features/auth/LegacyAuthRedirect";
+import Welcome from "./components/features/onboarding/Welcome";
 import { Navbar } from "./components/layout";
 import AppShell from "./components/layout/AppShell";
 import ShareJob from "./components/features/jobs/ShareJob";
@@ -67,6 +68,7 @@ function App() {
         <Route path="/auth" element={<OpenRoute><AuthPage /></OpenRoute>} />
         <Route path="/login" element={<LegacyAuthRedirect />} />
         <Route path="/signup" element={<LegacyAuthRedirect mode="signup" />} />
+        <Route path="/welcome" element={<PrivateRoute><Welcome /></PrivateRoute>} />
         <Route path="/question/:questionId?" element={<QuestionPage />} />
         <Route path="/submitquestion" element={<PrivateRoute><QuestionForm /></PrivateRoute>} />
       </Routes>

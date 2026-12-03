@@ -35,6 +35,9 @@ const AuthPage = ({ signup = false, githubCallback = false }) => {
     setPassword("");
     setToken(token);
     const from = response.data.data.returnTo ? { pathname: response.data.data.returnTo } : location.state?.from;
+    // New accounts that weren't in the middle of something get the welcome flow;
+    // anyone who was (voting, following a topic) goes straight back, and Home offers the welcome later.
+    if (isSignup && !linking && !from) { navigate("/welcome", { replace: true }); return; }
     navigate(from?.pathname?.startsWith("/") && !from.pathname.startsWith("//") ? from.pathname + (from.search || "") + (from.hash || "") : "/", { replace: true });
   };
   const startGitHub = async () => {

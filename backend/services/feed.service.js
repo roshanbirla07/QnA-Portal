@@ -1,4 +1,5 @@
 import Follow from "../schemas/follow.schema.js";
+import TopicFollow from "../schemas/topicFollow.schema.js";
 import Post from "../schemas/post.schema.js";
 import ApiError from "../utils/ApiError.js";
 
@@ -39,14 +40,29 @@ const listFeed = async ({ query }) => {
   return { items: page, nextCursor };
 };
 
+// People you follow and topics you follow both feed "For you".
+export const followingSources = ({ followingIds = [], topicSlugs = [] }) => {
+  const slugs = [...new Set(topicSlugs.filter(Boolean))];
+  return [
+    ...(followingIds.length ? [{ author: { $in: followingIds } }] : []),
+    ...(slugs.length ? [{ tags: { $in: slugs } }] : []),
+  ];
+};
+
 const listFollowingFeed = async ({ userId, query }) => {
-  const following = await Follow.find({ followerId: userId }).select("followingId");
-  const followingIds = following.map((row) => row.followingId);
-  if (!followingIds.length) return { items: [], nextCursor: null };
+  const [following, topicFollows] = await Promise.all([
+    Follow.find({ followerId: userId }).select("followingId"),
+    TopicFollow.find({ userId }).populate("topicId", "slug"),
+  ]);
+  const sources = followingSources({
+    followingIds: following.map((row) => row.followingId),
+    topicSlugs: topicFollows.map((row) => row.topicId?.slug),
+  });
+  if (!sources.length) return { items: [], nextCursor: null };
 
   const limit = parseLimit(query.limit);
   const filter = {
-    author: { $in: followingIds },
+    $or: sources,
     status: "published",
     ...buildCursorFilter(query.cursor),
   };
