@@ -66,7 +66,7 @@ function App() {
         <Route path="/auth/github/callback" element={<AuthPage githubCallback />} />
         <Route path="/login" element={<OpenRoute><Login /></OpenRoute>} />
         <Route path="/signup" element={<OpenRoute><SignUp /></OpenRoute>} />
-        <Route path="/question/:questionId?" element={<PrivateRoute><QuestionPage /></PrivateRoute>} />
+        <Route path="/question/:questionId?" element={<QuestionPage />} />
         <Route path="/submitquestion" element={<PrivateRoute><QuestionForm /></PrivateRoute>} />
       </Routes>
       </AppShell>
