@@ -240,7 +240,7 @@ For interface changes, consult [DESIGN.md](DESIGN.md) and [UX-CONTRACT.md](UX-CO
 
 ## License
 
-The backend package metadata declares `ISC`, but the repository currently has no root license file. Confirm the intended project-wide license with the maintainer before redistributing the project.
+QnA Portal is released under the [ISC License](LICENSE).
 
 #### Developer profile setup and source limits
 
