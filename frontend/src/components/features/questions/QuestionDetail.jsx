@@ -11,7 +11,6 @@ import "./QuestionDetail.css";
 const root = POSTS_ROUTER.replace(/\/posts$/, "");
 const VoteRail = ({ id, type, score }) => {
   const { token } = useAuth();
-  const navigate = useNavigate();
   const signIn = useSignInRedirect();
   const [count, setCount] = useState(score || 0), [vote, setVote] = useState(0), [busy, setBusy] = useState(false);
   useEffect(() => { setCount(score || 0); setVote(0); }, [score, id]);

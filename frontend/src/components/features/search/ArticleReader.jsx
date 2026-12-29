@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import useSignInRedirect from "../../../hooks/useSignInRedirect";
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
@@ -10,7 +10,7 @@ import { useAuth } from "../../../contexts/AuthContext";
 import toast from "react-hot-toast";
 import "./ArticleReader.css";
 const ArticleReader = ({ post }) => {
-  const { token } = useAuth(), navigate = useNavigate(), signIn = useSignInRedirect();
+  const { token } = useAuth(), signIn = useSignInRedirect();
   const [saved, setSaved] = useState(false), [related, setRelated] = useState([]);
   const tag = post.tags?.[0] || "", id = post._id;
   const text = typeof post.content === "string" ? post.content : post.contentText;
